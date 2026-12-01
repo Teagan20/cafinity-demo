@@ -1,5 +1,5 @@
 /* Cafinity Roasters shared script. Edit the CONFIG and data below to change contact details, products and events. */
-var WA='254720266835',EMAIL='hello@cafinity.example',IG='https://instagram.com/';
+var WA='254720266835',EMAIL='info@cafinityroaster.co.ke',IG='https://instagram.com/';
 var P=[
 {id:'buzz',n:'Daily Buzz',origin:'Kenya, Murang’a, Gathinja. Single estate',note:'Dark chocolate, burnt caramel, medium citrus',proc:'Washed',roast:'Omni roast (medium)',g:'linear-gradient(160deg,#8a4fd0,#4fc3cf)',sizes:{250:1200,500:2200,1000:4000}},
 {id:'endel',n:'Endelevu Caffeine',origin:'Kenya, Kiambu. Espresso / brew',note:'Red jam, maple syrup, juicy and bright',proc:'Anaerobic',roast:'Medium roast',g:'linear-gradient(160deg,#f3ec9a,#c98ee0)',sizes:{250:1800}}];
@@ -21,7 +21,7 @@ var rvInit=false,io=null;
 if('IntersectionObserver' in window){io=new IntersectionObserver(function(es){var i=0;es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;el.style.transitionDelay=(Math.min(i,5)*0.09)+'s';i++;el.classList.add('in');io.unobserve(el);setTimeout(function(){el.classList.add('done');el.style.transitionDelay=''},1300)})},{threshold:.12,rootMargin:'0px 0px -6% 0px'})}
 function rv(sel,cls){document.querySelectorAll(sel).forEach(function(el){if(el.hasAttribute('data-r'))return;el.setAttribute('data-r','1');el.classList.add('reveal');if(cls)el.classList.add(cls);
 if(!io||rvInit){el.classList.add('in','done')}else{io.observe(el)}})}
-$('fWA').href=wa('Hello Cafinity Roasters!');$('fIG').href=IG;$('fEM').href='mailto:'+EMAIL;
+$('fWA').href=wa('Hello Cafinity Roasters!');if($('cIG'))$('cIG').href=IG;$('fIG').href=IG;$('fEM').href='mailto:'+EMAIL;
 
 /* Cart (saved in this browser so it survives page changes) */
 var cart={};
@@ -90,7 +90,7 @@ if(via==='wa')window.open(wa(body),'_blank');else location.href='mailto:'+EMAIL+
 /* Start animations on static content, then header shadow and scroll progress bar */
 try{window.__rv=true;
 rv('.hero h1,.hero p,.hero .row');rv('.hero > img','right');
-rv('main h2,main .lede,.statement,.facts > div,.grid > .card,.grid > a.card,.split > *,.form,.band .row,.center a.btn');
+rv('.prose h3,.prose p,.info > div,main h2,main .lede,.statement,.facts > div,.grid > .card,.grid > a.card,.split > *,.form,.band .row,.center a.btn');
 rvInit=true;
 var hd=document.querySelector('header'),pg=document.createElement('div');pg.id='prog';document.body.appendChild(pg);
 function onScroll(){var y=window.pageYOffset||0,h=document.documentElement.scrollHeight-window.innerHeight;hd.classList.toggle('scrolled',y>8);pg.style.width=(h>0?Math.min(100,y/h*100):0)+'%'}

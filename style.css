@@ -78,3 +78,11 @@ nav a[aria-current=page]{color:var(--ink);border-bottom:2px solid var(--accent)}
 header{transition:box-shadow .25s}header.scrolled{box-shadow:0 4px 18px rgba(26,22,24,.08)}
 #prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:60;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}.card.done:hover,.btn:hover{transform:none}}
+
+.prose{max-width:68ch}.prose h3{font-size:1.6rem;margin:44px 0 10px}.prose p{margin:0 0 16px}
+.prose .lead{font-size:1.4rem;line-height:1.45;border-left:4px solid var(--accent);padding-left:18px;margin:24px 0 8px}
+.sub{color:var(--mute);font:500 1rem var(--head);margin:0 0 8px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;margin:0 0 44px}
+.info > div{border-top:3px solid var(--accent);padding-top:12px}
+.info strong{font:700 1rem var(--head);display:block;margin-bottom:4px}
+.info a{display:block;text-decoration:none;word-break:break-word}.info a:hover{color:var(--accent)}
