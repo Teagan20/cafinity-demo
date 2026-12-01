@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Coffee Tasting Experiences | Cafinity Roasters</title>
+<meta name="description" content="Book corporate tastings, group tastings and farm tours with Cafinity Roasters.">
+<meta property="og:title" content="Coffee Tasting Experiences | Cafinity Roasters">
+<meta property="og:description" content="Book corporate tastings, group tastings and farm tours with Cafinity Roasters.">
+<meta property="og:image" content="assets/hero.jpg">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;700;800&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="tastings">
+<div class="announce">Specialty coffee, roasted to order in small batches</div>
+<header><div class="wrap bar">
+<a class="logo" href="index.html"><img alt="" src="assets/logo.png" width="36" height="36">CAFINITY ROASTERS</a>
+<nav aria-label="Main"><a href="index.html">Home</a><a href="story.html">Our Story</a><a href="shop.html">Shop</a><a href="subscribe.html">Subscribe</a><a href="lab.html">Roastery Lab</a><a href="tastings.html" aria-current="page">Tasting Experiences</a><a href="contact.html">Contact</a></nav>
+<button class="btn cartbtn" id="openCart" aria-label="Open cart">Cart<b id="count">0</b></button>
+</div></header>
+<main>
+<div class="page"><div class="wrap">
+<h2>Coffee tasting experiences</h2>
+<p class="lede">Taste coffee the way roasters do. Choose corporate, group or a farm tour, then book below.</p>
+<div class="grid" id="exps"></div>
+<h2 id="book" style="margin-top:56px">Book an experience</h2>
+<p class="lede">Reserve your spot. We reply on WhatsApp to confirm and share payment details.</p>
+<form class="form" id="bookForm">
+<div><label for="bEvent">Experience</label><select id="bEvent"></select></div>
+<div class="two"><div><label for="bDate">Preferred date</label><input type="date" id="bDate" required></div><div><label for="bSeats">Guests</label><input type="number" id="bSeats" min="1" max="100" value="1" required></div></div>
+<div class="two"><div><label for="bName">Your name</label><input id="bName" required autocomplete="name"></div><div><label for="bPhone">Phone</label><input id="bPhone" type="tel" required autocomplete="tel"></div></div>
+<div id="bTotal" class="price" aria-live="polite"></div>
+<button class="btn" type="submit">Request booking</button>
+<div class="msg" id="bMsg" role="status"></div>
+</form>
+</div></div>
+</main>
+<footer><div class="wrap">
+<div><strong style="font-family:var(--head)">Cafinity Roasters</strong><br>Specialty Coffee</div>
+<div><a id="fIG" href="#" target="_blank" rel="noopener">Instagram</a><a id="fWA" href="#" target="_blank" rel="noopener">WhatsApp</a><a id="fEM" href="#">Email</a></div>
+</div></footer>
+<aside id="drawer" aria-label="Shopping cart" aria-hidden="true">
+<div class="line" style="border:0"><h2 style="font-size:1.5rem">Your cart</h2><button class="btn alt" id="closeCart">Close</button></div>
+<div id="lines"></div>
+<div class="line"><strong>Total</strong><span class="price" id="total">KES 0</span></div>
+<div><label for="oName">Name</label><input id="oName" autocomplete="name"></div>
+<div><label for="oAddr">Delivery address</label><input id="oAddr" autocomplete="street-address"></div>
+<button class="btn" id="checkout">Order via WhatsApp</button>
+<div class="msg" id="oMsg" role="status"></div>
+</aside>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Our Story | Cafinity Roasters</title>
+<meta name="description" content="Why Cafinity Roasters is named after the caffeine molecule, and how we source, roast and label specialty Kenyan coffee.">
+<meta property="og:title" content="Our Story | Cafinity Roasters">
+<meta property="og:description" content="Why Cafinity Roasters is named after the caffeine molecule, and how we source, roast and label specialty Kenyan coffee.">
+<meta property="og:image" content="assets/hero.jpg">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;700;800&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="story">
+<div class="announce">Specialty coffee, roasted to order in small batches</div>
+<header><div class="wrap bar">
+<a class="logo" href="index.html"><img alt="" src="assets/logo.png" width="36" height="36">CAFINITY ROASTERS</a>
+<nav aria-label="Main"><a href="index.html">Home</a><a href="story.html" aria-current="page">Our Story</a><a href="shop.html">Shop</a><a href="subscribe.html">Subscribe</a><a href="lab.html">Roastery Lab</a><a href="tastings.html">Tasting Experiences</a><a href="contact.html">Contact</a></nav>
+<button class="btn cartbtn" id="openCart" aria-label="Open cart">Cart<b id="count">0</b></button>
+</div></header>
+<main>
+<div class="page"><div class="wrap">
+<h2>Our story</h2>
+<p class="lede">Our name and mark come from the caffeine molecule at the heart of every cup. We treat coffee like chemistry and craft: careful sourcing, measured roasting and honest tasting notes on every bag.</p>
+<div class="facts">
+<div><strong>Single estate</strong><span>Every coffee names its farm and region, from Gathinja in Murang’a to Kiambu.</span></div>
+<div><strong>Small-batch roasting</strong><span>Roasted in our own lab and packed fresh in 250 g, 500 g and 1 kg bags.</span></div>
+<div><strong>Open about process</strong><span>Washed, anaerobic and more, always printed on the label with the roast level.</span></div>
+</div>
+</div></div>
+</main>
+<footer><div class="wrap">
+<div><strong style="font-family:var(--head)">Cafinity Roasters</strong><br>Specialty Coffee</div>
+<div><a id="fIG" href="#" target="_blank" rel="noopener">Instagram</a><a id="fWA" href="#" target="_blank" rel="noopener">WhatsApp</a><a id="fEM" href="#">Email</a></div>
+</div></footer>
+<aside id="drawer" aria-label="Shopping cart" aria-hidden="true">
+<div class="line" style="border:0"><h2 style="font-size:1.5rem">Your cart</h2><button class="btn alt" id="closeCart">Close</button></div>
+<div id="lines"></div>
+<div class="line"><strong>Total</strong><span class="price" id="total">KES 0</span></div>
+<div><label for="oName">Name</label><input id="oName" autocomplete="name"></div>
+<div><label for="oAddr">Delivery address</label><input id="oAddr" autocomplete="street-address"></div>
+<button class="btn" id="checkout">Order via WhatsApp</button>
+<div class="msg" id="oMsg" role="status"></div>
+</aside>
+<script src="app.js"></script>
+</body>
+</html>

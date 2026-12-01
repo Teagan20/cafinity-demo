@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Coffee Subscription | Cafinity Roasters</title>
+<meta name="description" content="Subscribe to Cafinity Roasters coffee and save 10% on every delivery. Choose your coffee, size, grind and schedule.">
+<meta property="og:title" content="Coffee Subscription | Cafinity Roasters">
+<meta property="og:description" content="Subscribe to Cafinity Roasters coffee and save 10% on every delivery. Choose your coffee, size, grind and schedule.">
+<meta property="og:image" content="assets/hero.jpg">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;700;800&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="subscribe">
+<div class="announce">Specialty coffee, roasted to order in small batches</div>
+<header><div class="wrap bar">
+<a class="logo" href="index.html"><img alt="" src="assets/logo.png" width="36" height="36">CAFINITY ROASTERS</a>
+<nav aria-label="Main"><a href="index.html">Home</a><a href="story.html">Our Story</a><a href="shop.html">Shop</a><a href="subscribe.html" aria-current="page">Subscribe</a><a href="lab.html">Roastery Lab</a><a href="tastings.html">Tasting Experiences</a><a href="contact.html">Contact</a></nav>
+<button class="btn cartbtn" id="openCart" aria-label="Open cart">Cart<b id="count">0</b></button>
+</div></header>
+<main>
+<div class="page"><div class="wrap">
+<h2>Coffee subscriptions</h2>
+<p class="lede">Choose your coffee, size and schedule. Pause, skip or cancel any time by messaging us.</p>
+<div class="split">
+<div class="form">
+<div><label id="l1">Coffee</label><div class="opts" id="sCoffee" role="group" aria-labelledby="l1"></div></div>
+<div><label id="l2">Bag size</label><div class="opts" id="sSize" role="group" aria-labelledby="l2"></div></div>
+<div><label id="l3">Delivery</label><div class="opts" id="sFreq" role="group" aria-labelledby="l3"></div></div>
+<div><label for="sGrind">Grind</label><select id="sGrind"><option>Whole bean</option><option>Espresso</option><option>Moka pot</option><option>Filter / V60</option><option>French press</option></select></div>
+</div>
+<div class="sum" aria-live="polite">
+<span class="tag">Save 10%</span>
+<p id="sText" style="margin:10px 0 4px"></p>
+<div class="big" id="sPrice"></div>
+<p class="meta" id="sSave"></p>
+<button class="btn" id="sGo" style="width:100%;margin-top:10px">Subscribe via WhatsApp</button>
+<p class="meta" style="margin-top:10px">We confirm your first delivery date and payment link by message.</p>
+</div></div>
+</div></div>
+</main>
+<footer><div class="wrap">
+<div><strong style="font-family:var(--head)">Cafinity Roasters</strong><br>Specialty Coffee</div>
+<div><a id="fIG" href="#" target="_blank" rel="noopener">Instagram</a><a id="fWA" href="#" target="_blank" rel="noopener">WhatsApp</a><a id="fEM" href="#">Email</a></div>
+</div></footer>
+<aside id="drawer" aria-label="Shopping cart" aria-hidden="true">
+<div class="line" style="border:0"><h2 style="font-size:1.5rem">Your cart</h2><button class="btn alt" id="closeCart">Close</button></div>
+<div id="lines"></div>
+<div class="line"><strong>Total</strong><span class="price" id="total">KES 0</span></div>
+<div><label for="oName">Name</label><input id="oName" autocomplete="name"></div>
+<div><label for="oAddr">Delivery address</label><input id="oAddr" autocomplete="street-address"></div>
+<button class="btn" id="checkout">Order via WhatsApp</button>
+<div class="msg" id="oMsg" role="status"></div>
+</aside>
+<script src="app.js"></script>
+</body>
+</html>
