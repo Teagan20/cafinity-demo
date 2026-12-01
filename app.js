@@ -1,12 +1,12 @@
 /* Cafinity Roasters shared script. Edit the CONFIG and data below to change contact details, products and events. */
-var WA='254742993130',EMAIL='info@cafinityroasters.co.ke',IG='https://www.instagram.com/cafinity.roasters?avpt=a2Q4Y2VoZjRzdXl5';
+var WA='254720266835',EMAIL='info@cafinityroaster.co.ke',IG='https://instagram.com/';
 var P=[
 {id:'buzz',n:'Daily Buzz',origin:'Kenya, Murang’a, Gathinja. Single estate',note:'Dark chocolate, burnt caramel, medium citrus',proc:'Washed',roast:'Omni roast (medium)',g:'linear-gradient(160deg,#8a4fd0,#4fc3cf)',sizes:{250:1200,500:2200,1000:4000}},
-{id:'endel',n:'Endelevu Caffeine',origin:'Kenya, Kiambu. Espresso / brew',note:'Red jam, maple syrup, juicy and bright',proc:'Anaerobic',roast:'Medium roast',g:'linear-gradient(160deg,#f3ec9a,#c98ee0)',sizes:{250:1800}}];
+{id:'endel',n:'Endelevu Caffeine',origin:'Kenya, Kiambu. Espresso / brew',note:'Red jam, maple syrup, juicy and bright',proc:'Anaerobic',roast:'Medium roast',g:'linear-gradient(160deg,#f3ec9a,#c98ee0)',sizes:{250:1600}}];
 var E=[
 {id:'lab',n:'Roastery Lab Visit',d:'See a roast, cup three coffees and take a bag home.',t:'90 min',p:1500},
-{id:'corp',n:'Corporate Tasting',d:'A guided tasting and brewing session for your team, at your office or our lab.',t:'2 hours',p:3000},
-{id:'group',n:'Group Tasting',d:'Friends, birthdays or clubs. Taste, compare and learn to brew together.',t:'2 hours',p:2500},
+{id:'corp',n:'Corporate Tasting',d:'A guided tasting and brewing session for your team, at your office or our lab.',t:'4 hours',p:3000},
+{id:'group',n:'Group Tasting',d:'Friends, birthdays or clubs. Taste, compare and learn to brew together.',t:'4 hours',p:2500},
 {id:'farm',n:'Farm Tour',d:'Visit the estate, see cherry picking and processing, then brew with the farmers.',t:'Full day',p:9500}];
 
 var $=function(i){return document.getElementById(i)};
@@ -68,7 +68,7 @@ function drawS(){var p=pr(S.c),ks=Object.keys(p.sizes).map(Number);if(ks.indexOf
 opts('sCoffee',['buzz','endel'],'c',function(v){return pr(v).n});opts('sSize',ks,'s',sz);opts('sFreq',Object.keys(SF),'f',function(v){return v});
 var base=p.sizes[S.s],unit=Math.round(base*.9),per=unit*SF[S.f];
 $('sText').textContent=p.n+', '+sz(S.s)+', '+S.f.toLowerCase()+', '+$('sGrind').value.toLowerCase();
-$('sPrice').textContent=money(unit)+' / delivery';$('sSave').textContent='About '+money(per)+' per month. You save '+money(base-unit)+' each delivery.'}
+$('sPrice').textContent=money(unit)+' / delivery';$('sSave').textContent='About '+money(per)+' per month. You save '+money(base-unit)+' each delivery. Delivery is free within Nairobi.'}
 if($('subscribe')||$('sCoffee')){
 document.querySelector('main').addEventListener('click',function(e){var k=e.target.getAttribute('data-k');if(k){S[k]=k==='s'?+e.target.getAttribute('data-v'):e.target.getAttribute('data-v');drawS()}});
 $('sGrind').onchange=drawS;drawS();
@@ -96,7 +96,7 @@ if(via==='wa'){m.className='msg on';m.textContent='Opening WhatsApp to send your
 postForm({type:'booking',name:nm,phone:$('bPhone').value,email:$('bEmail').value,event:x.n,date:$('bDate').value,guests:s,total:money(x.p*s),website:$('bWeb').value},m,e.submitter||$('bookForm').querySelector('button'),'Thank you, '+nm+'. Your booking request is in. We will contact you to confirm availability.',function(){$('bookForm').reset();updTotal()},'Booking request',txt)})}
 
 /* Contact page */
-if($('cForm')){var tp={contract:'Contract roasting / private label',green:'Green coffee sourcing',academy:'Cafinity Roasters Academy'}[qs('topic')];if(tp)$('cType').value=tp;
+if($('cForm')){var tp={contract:'Contract roasting / private label',green:'Green coffee sourcing',eastafrica:'East Africa coffee selections',academy:'Cafinity Roasters Academy'}[qs('topic')];if(tp)$('cType').value=tp;
 $('cForm').addEventListener('submit',function(e){e.preventDefault();var via=(e.submitter&&e.submitter.getAttribute('data-via'))||'email',t=$('cType').value,nm=$('cName').value,body='Topic: '+t+'\nName: '+nm+'\nEmail: '+$('cEmail').value+'\n\n'+$('cMsg').value,m=$('cStatus');
 if(via==='wa'){m.className='msg on';m.textContent='Opening WhatsApp with your message.';window.open(wa(body),'_blank');return}
 postForm({type:'contact',topic:t,name:nm,email:$('cEmail').value,message:$('cMsg').value,website:$('cWeb').value},m,e.submitter||$('cForm').querySelector('button'),'Thank you, '+nm+'. Your message has been sent and we will reply soon.',function(){$('cForm').reset()},'['+t+'] '+nm,body)})}
@@ -109,3 +109,5 @@ rvInit=true;
 var hd=document.querySelector('header'),pg=document.createElement('div');pg.id='prog';document.body.appendChild(pg);
 function onScroll(){var y=window.pageYOffset||0,h=document.documentElement.scrollHeight-window.innerHeight;hd.classList.toggle('scrolled',y>8);pg.style.width=(h>0?Math.min(100,y/h*100):0)+'%'}
 window.addEventListener('scroll',onScroll,{passive:true});onScroll()}catch(err){document.documentElement.classList.remove('js')}
+
+var mb=$('menuBtn');if(mb)mb.onclick=function(){var n=$('mainNav'),o=n.classList.toggle('open');mb.setAttribute('aria-expanded',o?'true':'false')};

@@ -63,7 +63,7 @@ if ($type === 'subscription') {
         . ($notes !== '' ? $notes : '-') . "\nWants email notifications: " . ($notify ? 'Yes' : 'No') . "\n", $email);
     @send($email, 'Your Cafinity Roasters subscription request',
         "Hi $name,\n\nThank you for subscribing to Cafinity Roasters. We have received your request:\n\n$plan\n\nDelivery address: $address\n\n"
-        . "We will contact you shortly to confirm your first delivery date and payment details.\n"
+        . "We will contact you shortly to confirm your first delivery date and payment details. Delivery is free within Nairobi.\n"
         . ($notify ? "You will also receive our email updates on new roasts and events. Reply to this email any time to unsubscribe.\n" : '')
         . "\nCafinity Roasters Limited\nVictoria Plaza, 1st floor, 11th Parklands Rd, Westlands\n", $TO);
 

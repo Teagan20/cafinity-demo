@@ -1,7 +1,7 @@
-:root{--bg:#fff;--soft:#f6f4f2;color-scheme:light;--surface:#fff;--ink:#1a1618;--mute:#625c5e;--line:#e4e0dc;--accent:#e8301f;--on-accent:#fff;--head:'Oxanium','Trebuchet MS',sans-serif;--body:'Newsreader',Georgia,serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#fff;--soft:#f6f4f2;color-scheme:light;--surface:#fff;--ink:#1a1618;--mute:#625c5e;--line:#e4e0dc;--accent:#e8301f;--on-accent:#fff;--head:'Poppins','Segoe UI',Arial,sans-serif;--body:'Poppins','Segoe UI',Arial,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 var(--body)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 var(--body)}
 h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -95,3 +95,26 @@ header{transition:box-shadow .25s}header.scrolled{box-shadow:0 4px 18px rgba(26,
 .sect{border-top:1px solid var(--line);margin-top:56px;padding-top:48px}
 
 nav{gap:14px}nav a{font-size:.9rem}
+
+/* Poppins sizing */
+h1,h2,h3{line-height:1.2}
+.hero h1{font-size:clamp(2.1rem,5.5vw,3.7rem);font-weight:700;letter-spacing:-.02em}
+section h2,.page h2,.wrap > h2{font-size:clamp(1.6rem,4.2vw,2.3rem);font-weight:700}
+.statement{font-size:1.2rem;line-height:1.6}.prose .lead{font-size:1.2rem}.price{font-weight:600}
+/* Centered logo header */
+.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:auto;gap:10px;padding-top:10px;padding-bottom:10px}
+.logo{justify-self:center;flex-direction:column;gap:4px;text-align:center}
+.logo img{width:54px;height:54px;transition:width .25s,height .25s}
+.logo span{font:700 .78rem var(--head);letter-spacing:.18em}
+.cartbtn{justify-self:end}
+.menubtn{display:none;justify-self:start;background:none;border:0;padding:10px;cursor:pointer;flex-direction:column;gap:5px}
+.menubtn span{display:block;width:24px;height:2px;background:var(--ink)}
+header > nav{display:flex;justify-content:center;gap:26px;border-top:1px solid var(--line);padding:10px 20px;overflow-x:auto}
+header.scrolled .logo img{width:34px;height:34px}header.scrolled .logo span{display:none}
+@media (max-width:900px){
+.menubtn{display:flex}
+header > nav{display:none;flex-direction:column;align-items:stretch;gap:0;padding:6px 20px 12px}
+header > nav.open{display:flex}
+header > nav a{padding:12px 4px;border-bottom:1px solid var(--line);color:var(--ink)}
+header > nav a[aria-current=page]{border-bottom:2px solid var(--accent)}
+}
