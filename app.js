@@ -1,5 +1,5 @@
 /* Cafinity Roasters shared script. Edit the CONFIG and data below to change contact details, products and events. */
-var WA='254742993130',EMAIL='info@cafinityroaster.co.ke',IG='https://www.instagram.com/cafinity.roasters?avpt=a2Q4Y2VoZjRzdXl5';
+var WA='254720266835',EMAIL='info@cafinityroaster.co.ke',IG='https://instagram.com/';
 var P=[
 {id:'buzz',n:'Daily Buzz',origin:'Kenya, Murang’a, Gathinja. Single estate',note:'Dark chocolate, burnt caramel, medium citrus',proc:'Washed',roast:'Omni roast (medium)',g:'linear-gradient(160deg,#8a4fd0,#4fc3cf)',sizes:{250:1200,500:2200,1000:4000}},
 {id:'endel',n:'Endelevu Caffeine',origin:'Kenya, Kiambu. Espresso / brew',note:'Red jam, maple syrup, juicy and bright',proc:'Anaerobic',roast:'Medium roast',g:'linear-gradient(160deg,#f3ec9a,#c98ee0)',sizes:{250:1800}}];
@@ -55,6 +55,12 @@ var ad=g('data-add');if(ad){var k=ad+':'+sel[ad];cart[k]=(cart[k]||0)+1;render()
 var q=g('data-q');if(q){var c=q.split('|');cart[c[0]]=Math.max(0,(cart[c[0]]||0)+(+c[1]));if(!cart[c[0]])delete cart[c[0]];render()}
 var b=g('data-book');if(b&&$('bEvent')){$('bEvent').value=b;updTotal();$('bookForm').scrollIntoView()}});
 
+
+/* Shared form sender (forms.php on the live server) */
+var FORM_URL='forms.php',T_OPEN=Date.now();
+function postForm(data,m,btn,okText,done,fbSubject,fbBody){m.className='msg on';m.textContent='Sending...';btn.disabled=true;data.t=Date.now()-T_OPEN;
+fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).then(function(r){return r.json().then(function(j){return{ok:r.ok&&j.ok,j:j}})}).then(function(x){btn.disabled=false;if(x.ok){m.textContent=okText;done()}else{m.textContent=(x.j&&x.j.error)||'We could not send your request. Please try again or use WhatsApp.'}}).catch(function(){btn.disabled=false;m.innerHTML='We could not reach the form service. It only works on the live website, not the GitHub demo. You can <a href="mailto:'+EMAIL+'?subject='+encodeURIComponent(fbSubject)+'&body='+encodeURIComponent(fbBody)+'">email your request</a> or use the WhatsApp button.'})}
+
 /* Subscribe page */
 var S={c:'buzz',s:250,f:'Every 2 weeks'},SF={'Every week':4,'Every 2 weeks':2,'Every month':1};
 function opts(el,items,key,fmt){$(el).innerHTML=items.map(function(v){return '<button type="button" data-k="'+key+'" data-v="'+v+'" aria-pressed="'+(S[key]==v)+'">'+fmt(v)+'</button>'}).join('')}
@@ -66,7 +72,14 @@ $('sPrice').textContent=money(unit)+' / delivery';$('sSave').textContent='About 
 if($('subscribe')||$('sCoffee')){
 document.querySelector('main').addEventListener('click',function(e){var k=e.target.getAttribute('data-k');if(k){S[k]=k==='s'?+e.target.getAttribute('data-v'):e.target.getAttribute('data-v');drawS()}});
 $('sGrind').onchange=drawS;drawS();
-$('sGo').onclick=function(){window.open(wa('Subscription request\n'+$('sText').textContent+'\n'+$('sPrice').textContent),'_blank')}}
+var FORM_ENDPOINT='forms.php',t0=Date.now();
+$('subForm').addEventListener('submit',function(e){e.preventDefault();var m=$('sMsg'),btn=$('sGo'),p=pr(S.c);m.className='msg on';
+var data={type:'subscription',name:$('fName').value,phone:$('fPhone').value,email:$('fEmail').value,address:$('fAddr').value,notes:$('fNote').value,notify:$('fNotify').checked,coffee:p.n,size:sz(S.s),frequency:S.f,grind:$('sGrind').value,price:$('sPrice').textContent,website:$('fWeb').value,t:Date.now()-t0};
+btn.disabled=true;m.textContent='Sending your subscription...';
+fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).then(function(r){return r.json().then(function(j){return{ok:r.ok&&j.ok,j:j}})}).then(function(x){btn.disabled=false;
+if(x.ok){m.textContent='Thank you, '+data.name+'. Your subscription request is in. Check your email for a confirmation, and we will contact you to confirm your first delivery.';$('subForm').reset();drawS()}else{m.textContent=(x.j&&x.j.error)||'We could not send your request. Please try again or email us.'}}).catch(function(){btn.disabled=false;
+var body='Subscription request\n'+data.coffee+', '+data.size+', '+data.frequency+', '+data.grind+'\n'+data.price+'\nName: '+data.name+'\nPhone: '+data.phone+'\nEmail: '+data.email+'\nAddress: '+data.address;
+m.innerHTML='We could not reach the form service. The form only works on the live website, not the GitHub demo. You can <a href="mailto:'+EMAIL+'?subject='+encodeURIComponent('Subscription request')+'&body='+encodeURIComponent(body)+'">email your request instead</a>.'})})}
 
 /* Tasting experiences and booking */
 function updTotal(){var x=E.filter(function(e){return e.id===$('bEvent').value})[0],s=Math.max(1,+$('bSeats').value||1);$('bTotal').textContent='Estimated total: '+money(x.p*s)}
@@ -77,20 +90,21 @@ $('bEvent').innerHTML=E.map(function(x){return '<option value="'+x.id+'">'+x.n+'
 var ev=qs('event');if(ev&&E.some(function(x){return x.id===ev}))$('bEvent').value=ev;
 $('bEvent').onchange=updTotal;$('bSeats').oninput=updTotal;updTotal();
 var d=new Date();d.setDate(d.getDate()+2);$('bDate').min=d.toISOString().slice(0,10);
-$('bookForm').onsubmit=function(e){e.preventDefault();var x=E.filter(function(v){return v.id===$('bEvent').value})[0],s=+$('bSeats').value,m=$('bMsg');
-m.classList.add('on');m.textContent='Opening WhatsApp to send your booking request. We will confirm there.';
-window.open(wa('Booking request\n'+x.n+'\nDate: '+$('bDate').value+'\nGuests: '+s+'\nEstimated total: '+money(x.p*s)+'\nName: '+$('bName').value+'\nPhone: '+$('bPhone').value),'_blank')}}
+$('bookForm').addEventListener('submit',function(e){e.preventDefault();var x=E.filter(function(v){return v.id===$('bEvent').value})[0],s=+$('bSeats').value,via=(e.submitter&&e.submitter.getAttribute('data-via'))||'email',m=$('bMsg'),nm=$('bName').value;
+var txt='Booking request\n'+x.n+'\nDate: '+$('bDate').value+'\nGuests: '+s+'\nEstimated total: '+money(x.p*s)+'\nName: '+nm+'\nPhone: '+$('bPhone').value;
+if(via==='wa'){m.className='msg on';m.textContent='Opening WhatsApp to send your booking request. We will confirm there.';window.open(wa(txt),'_blank');return}
+postForm({type:'booking',name:nm,phone:$('bPhone').value,email:$('bEmail').value,event:x.n,date:$('bDate').value,guests:s,total:money(x.p*s),website:$('bWeb').value},m,e.submitter||$('bookForm').querySelector('button'),'Thank you, '+nm+'. Your booking request is in. We will contact you to confirm availability.',function(){$('bookForm').reset();updTotal()},'Booking request',txt)})}
 
 /* Contact page */
-if($('cForm')){var via='email';
-$('cForm').addEventListener('click',function(e){var v=e.target.getAttribute('data-via');if(v)via=v});
-$('cForm').onsubmit=function(e){e.preventDefault();var t=$('cType').value,body='Topic: '+t+'\nName: '+$('cName').value+'\nEmail: '+$('cEmail').value+'\n\n'+$('cMsg').value;
-if(via==='wa')window.open(wa(body),'_blank');else location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('['+t+'] '+$('cName').value)+'&body='+encodeURIComponent(body)}}
+if($('cForm')){var tp={contract:'Contract roasting / private label',green:'Green coffee sourcing',academy:'Cafinity Roasters Academy'}[qs('topic')];if(tp)$('cType').value=tp;
+$('cForm').addEventListener('submit',function(e){e.preventDefault();var via=(e.submitter&&e.submitter.getAttribute('data-via'))||'email',t=$('cType').value,nm=$('cName').value,body='Topic: '+t+'\nName: '+nm+'\nEmail: '+$('cEmail').value+'\n\n'+$('cMsg').value,m=$('cStatus');
+if(via==='wa'){m.className='msg on';m.textContent='Opening WhatsApp with your message.';window.open(wa(body),'_blank');return}
+postForm({type:'contact',topic:t,name:nm,email:$('cEmail').value,message:$('cMsg').value,website:$('cWeb').value},m,e.submitter||$('cForm').querySelector('button'),'Thank you, '+nm+'. Your message has been sent and we will reply soon.',function(){$('cForm').reset()},'['+t+'] '+nm,body)})}
 
 /* Start animations on static content, then header shadow and scroll progress bar */
 try{window.__rv=true;
 rv('.hero h1,.hero p,.hero .row');rv('.hero > img','right');
-rv('.prose h3,.prose p,.info > div,main h2,main .lede,.statement,.facts > div,.grid > .card,.grid > a.card,.split > *,.form,.band .row,.center a.btn');
+rv('.ticks > li,.promise,.prose h3,.prose p,.info > div,main h2,main .lede,.statement,.facts > div,.grid > .card,.grid > a.card,.split > *,.form,.band .row,.center a.btn');
 rvInit=true;
 var hd=document.querySelector('header'),pg=document.createElement('div');pg.id='prog';document.body.appendChild(pg);
 function onScroll(){var y=window.pageYOffset||0,h=document.documentElement.scrollHeight-window.innerHeight;hd.classList.toggle('scrolled',y>8);pg.style.width=(h>0?Math.min(100,y/h*100):0)+'%'}
