@@ -1,5 +1,5 @@
 /* Cafinity Roasters shared script. Edit the CONFIG and data below to change contact details, products and events. */
-var WA='254720266835',EMAIL='info@cafinityroaster.co.ke',IG='https://instagram.com/';
+var WA='254742993130',EMAIL='info@cafinityroasters.co.ke',IG='https://www.instagram.com/cafinity.roasters?avpt=a2Q4Y2VoZjRzdXl5';
 var P=[
 {id:'buzz',n:'Daily Buzz',origin:'Kenya, Murang’a, Gathinja. Single estate',note:'Dark chocolate, burnt caramel, medium citrus',proc:'Washed',roast:'Omni roast (medium)',g:'linear-gradient(160deg,#8a4fd0,#4fc3cf)',sizes:{250:1200,500:2200,1000:4000}},
 {id:'endel',n:'Endelevu Caffeine',origin:'Kenya, Kiambu. Espresso / brew',note:'Red jam, maple syrup, juicy and bright',proc:'Anaerobic',roast:'Medium roast',g:'linear-gradient(160deg,#f3ec9a,#c98ee0)',sizes:{250:1800}}];
