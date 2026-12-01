@@ -5,8 +5,8 @@
  * 1) Set $TO and $FROM below (a real mailbox on your own domain, created in cPanel > Email Accounts).
  * 2) In cPanel > Email Deliverability, make sure SPF and DKIM are valid so emails do not land in spam.
  */
-$TO        = 'info@cafinityroaster.co.ke';   // receives every form submission
-$FROM      = 'info@cafinityroaster.co.ke';   // sender shown to customers (must be on your domain)
+$TO        = 'info@cafinityroasters.co.ke';   // receives every form submission
+$FROM      = 'info@cafinityroasters.co.ke';   // sender shown to customers (must be on your domain)
 $FROM_NAME = 'Cafinity Roasters';
 
 header('Content-Type: application/json; charset=utf-8');
