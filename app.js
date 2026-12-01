@@ -15,6 +15,12 @@ function wa(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
 function pr(id){return P.filter(function(p){return p.id===id})[0]}
 function sz(v){return v>=1000?'1 kg':v+' g'}
 function qs(k){try{return new URLSearchParams(location.search).get(k)}catch(e){return null}}
+
+/* Scroll reveal: elements fade and slide in as they enter the screen */
+var rvInit=false,io=null;
+if('IntersectionObserver' in window){io=new IntersectionObserver(function(es){var i=0;es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;el.style.transitionDelay=(Math.min(i,5)*0.09)+'s';i++;el.classList.add('in');io.unobserve(el);setTimeout(function(){el.classList.add('done');el.style.transitionDelay=''},1300)})},{threshold:.12,rootMargin:'0px 0px -6% 0px'})}
+function rv(sel,cls){document.querySelectorAll(sel).forEach(function(el){if(el.hasAttribute('data-r'))return;el.setAttribute('data-r','1');el.classList.add('reveal');if(cls)el.classList.add(cls);
+if(!io||rvInit){el.classList.add('in','done')}else{io.observe(el)}})}
 $('fWA').href=wa('Hello Cafinity Roasters!');$('fIG').href=IG;$('fEM').href='mailto:'+EMAIL;
 
 /* Cart (saved in this browser so it survives page changes) */
@@ -39,7 +45,7 @@ render();
 var sel={buzz:250,endel:250},flt='all';
 function drawShop(){$('products').innerHTML=P.filter(function(x){return flt==='all'||x.proc.toLowerCase()===flt}).map(function(x){var ks=Object.keys(x.sizes);
 return '<div class="card"><div class="lab" style="background:'+x.g+'"><small>'+x.roast+'</small><strong>'+x.n+'</strong></div><p class="meta">'+x.origin+'</p><p>Notes of '+x.note.toLowerCase()+'. Process: '+x.proc+'.</p>'+(ks.length>1?'<div class="opts" role="group" aria-label="Bag size for '+x.n+'">'+ks.map(function(k){return '<button type="button" data-sel="'+x.id+':'+k+'" aria-pressed="'+(sel[x.id]==k)+'">'+sz(+k)+'</button>'}).join('')+'</div>':'<span class="meta">Net weight 250 g</span>')+'<div class="foot"><span class="price">'+money(x.sizes[sel[x.id]])+'</span><button class="btn" data-add="'+x.id+'">Add to cart</button></div></div>'}).join('');
-document.querySelectorAll('#flt button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-filter')===flt)})}
+document.querySelectorAll('#flt button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-filter')===flt)});rv('#products > .card')}
 if($('products')){var q0=qs('type');if(q0==='washed'||q0==='anaerobic')flt=q0;drawShop()}
 
 document.addEventListener('click',function(e){var t=e.target.closest?(e.target.closest('[data-filter],[data-add],[data-sel],[data-q],[data-book]')||e.target):e.target,g=function(k){return t.getAttribute&&t.getAttribute(k)};
@@ -66,6 +72,7 @@ $('sGo').onclick=function(){window.open(wa('Subscription request\n'+$('sText').t
 function updTotal(){var x=E.filter(function(e){return e.id===$('bEvent').value})[0],s=Math.max(1,+$('bSeats').value||1);$('bTotal').textContent='Estimated total: '+money(x.p*s)}
 if($('exps')){
 $('exps').innerHTML=E.filter(function(x){return x.id!=='lab'}).map(function(x){return '<div class="card"><h3>'+x.n+'</h3><p>'+x.d+'</p><span class="meta">'+x.t+' · per person</span><div class="foot"><span class="price">'+money(x.p)+'</span><button class="btn" data-book="'+x.id+'">Book</button></div></div>'}).join('');
+rv('#exps > .card');
 $('bEvent').innerHTML=E.map(function(x){return '<option value="'+x.id+'">'+x.n+' ('+money(x.p)+' per person)</option>'}).join('');
 var ev=qs('event');if(ev&&E.some(function(x){return x.id===ev}))$('bEvent').value=ev;
 $('bEvent').onchange=updTotal;$('bSeats').oninput=updTotal;updTotal();
@@ -79,3 +86,12 @@ if($('cForm')){var via='email';
 $('cForm').addEventListener('click',function(e){var v=e.target.getAttribute('data-via');if(v)via=v});
 $('cForm').onsubmit=function(e){e.preventDefault();var t=$('cType').value,body='Topic: '+t+'\nName: '+$('cName').value+'\nEmail: '+$('cEmail').value+'\n\n'+$('cMsg').value;
 if(via==='wa')window.open(wa(body),'_blank');else location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('['+t+'] '+$('cName').value)+'&body='+encodeURIComponent(body)}}
+
+/* Start animations on static content, then header shadow and scroll progress bar */
+try{window.__rv=true;
+rv('.hero h1,.hero p,.hero .row');rv('.hero > img','right');
+rv('main h2,main .lede,.statement,.facts > div,.grid > .card,.grid > a.card,.split > *,.form,.band .row,.center a.btn');
+rvInit=true;
+var hd=document.querySelector('header'),pg=document.createElement('div');pg.id='prog';document.body.appendChild(pg);
+function onScroll(){var y=window.pageYOffset||0,h=document.documentElement.scrollHeight-window.innerHeight;hd.classList.toggle('scrolled',y>8);pg.style.width=(h>0?Math.min(100,y/h*100):0)+'%'}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll()}catch(err){document.documentElement.classList.remove('js')}

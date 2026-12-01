@@ -67,3 +67,14 @@ nav a[aria-current=page]{color:var(--ink);border-bottom:2px solid var(--accent)}
 .statement{font-size:1.35rem;max-width:56ch;margin:0 auto;padding:44px 0}
 .tile{text-decoration:none}.tile:hover{border-color:var(--ink)}
 @media (max-width:760px){.bar{height:auto;flex-wrap:wrap;padding-top:8px;padding-bottom:6px}nav{order:3;width:100%;padding-bottom:6px}}
+
+/* Scroll animations (only active when JS adds the .js class) */
+.js .reveal{opacity:0;transform:translateY(32px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.right{transform:translateX(40px)}
+.js .reveal.in{opacity:1;transform:none}
+.js .reveal.in.done{transition:transform .25s ease,box-shadow .25s ease,border-color .25s}
+.card.done:hover{transform:translateY(-5px);box-shadow:0 12px 28px rgba(26,22,24,.12)}
+.btn{transition:transform .15s ease,opacity .15s}.btn:hover{transform:translateY(-2px)}.btn:active{transform:none}
+header{transition:box-shadow .25s}header.scrolled{box-shadow:0 4px 18px rgba(26,22,24,.08)}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:60;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}.card.done:hover,.btn:hover{transform:none}}
